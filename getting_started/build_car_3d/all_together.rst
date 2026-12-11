@@ -170,6 +170,3 @@ The RoboRacer 3D is complete.
    :align: center
 
    The completed RoboRacer 3D.
-
-.. todo::
-   Add the next steps: the software setup for the ZED Box Mini.

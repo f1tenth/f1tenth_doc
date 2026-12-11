@@ -10,7 +10,7 @@ VESC
 
 **1. Prepare the platform deck.**
 
-Put the platform deck on the table as shown.
+Put the laser-cut platform deck (see :ref:`doc_3d_platform_deck`) on the table as shown.
 
 .. figure:: img/deck.jpg
    :align: center

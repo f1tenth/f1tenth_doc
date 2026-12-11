@@ -8,7 +8,7 @@ The RoboRacer 3D is a new version of the :ref:`RoboRacer car <doc_build_car>`. I
 * the **ZED Box Mini**, a compact computer with an NVIDIA Jetson Orin module inside
 * the **ZED X Mini**, a stereo depth camera. It connects to the ZED Box Mini through a GMSL cable (Gigabit Multimedia Serial Link, a high-speed serial link for cameras).
 
-The chassis, the VESC (the motor controller), the power board and the platform deck stay. At the end of this guide, you have a car with a ZED camera on the front of the platform deck.
+The chassis, the VESC (the motor controller) and the power board stay. The platform deck is new. At the end of this guide, you have a car with a ZED camera on the front of the platform deck.
 
 .. figure:: img/car_complete.jpg
    :align: center
@@ -41,11 +41,12 @@ In addition to the parts of the lower-level chassis, you need these parts:
 
 * ZED Box Mini
 * ZED X Mini, with a GMSL cable
-* 3D-printed parts: camera mount, fan mount and fan guard
-* 80 mm fan, 12 V
+* platform deck, laser-cut (see :ref:`doc_3d_platform_deck`)
+* 3D-printed parts: camera mount, fan mount and fan guard (see :ref:`doc_3d_printed_parts`)
+* 80 mm fan, 12 V (`the fan that we use <https://www.amazon.com/dp/B0C18FDMY2>`_)
 * VESC 6
 * power board
-* DC-DC converter with a 12 V output
+* DC-DC converter with a 12 V output (`the converter that we use <https://www.amazon.com/dp/B0G3FJ9CP8>`_)
 * barrel jack cable, or a pigtail cable (a cable with a barrel jack on one end and bare wires on the other end)
 * red and black 18 AWG wire
 * heat-shrink tubing, large enough to go over the DC-DC converter
@@ -103,8 +104,41 @@ Tools:
 * wire cutter and wire stripper
 * (optional) nut driver for M3 nuts
 
-.. todo::
-   Add links to the files of the 3D-printed parts and the platform deck, and the part numbers of the fan, the DC-DC converter and the standoffs.
+.. _doc_3d_platform_deck:
+
+Platform deck
+-------------
+
+Cut the platform deck from 6 mm (1/4 in) acrylic with a laser cutter: :download:`roboracer_3d_platform_deck_v4.0.dwg <files/roboracer_3d_platform_deck_v4.0.dwg>`.
+
+The file is an AutoCAD 2000 DWG file. Most laser-cutting services accept this format. If your service needs a DXF file, convert the file in a CAD program.
+
+.. _doc_3d_printed_parts:
+
+3D-printed parts
+----------------
+
+Print the parts in PLA, with a layer height of 0.2 mm. Print each part in the orientation of its STL file. The STEP files are for changes to the parts in a CAD program.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 35 40
+
+   * - Part
+     - Files
+     - Image
+   * - Camera mount
+     - :download:`zed_spacer.stl <files/zed_spacer.stl>`, :download:`zed_spacer.step <files/zed_spacer.step>`
+     - .. image:: img/parts/zed_spacer.png
+          :width: 200
+   * - Fan mount
+     - :download:`zed_box_mini_fan_mount.stl <files/zed_box_mini_fan_mount.stl>`, :download:`zed_box_mini_fan_mount.step <files/zed_box_mini_fan_mount.step>`
+     - .. image:: img/parts/zed_box_mini_fan_mount.png
+          :width: 200
+   * - Fan guard
+     - :download:`fan_guard.stl <files/fan_guard.stl>`, :download:`fan_guard.step <files/fan_guard.step>`
+     - .. image:: img/parts/fan_guard.png
+          :width: 200
 
 .. danger::
    **LIPO (LITHIUM POLYMER) BATTERY SAFETY WARNING**

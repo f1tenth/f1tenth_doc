@@ -213,6 +213,3 @@ The power cable is complete. The barrel jack connects to the power board, and th
    :align: center
 
    Power cable and power board.
-
-.. todo::
-   Add the part number of the DC-DC converter.
