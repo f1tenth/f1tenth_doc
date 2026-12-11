@@ -53,6 +53,7 @@ in the top left corner.
 
    getting_started/intro
    getting_started/build_car/index
+   getting_started/build_car_3d/index
    getting_started/software_setup/index
    getting_started/firmware/index
    getting_started/driving/index
