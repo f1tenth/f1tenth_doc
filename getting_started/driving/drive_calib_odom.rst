@@ -70,13 +70,18 @@ After changing the source code, you'll have to go back to the workspace at ``/f1
 .. note::
 	In the following steps, you'll need to lay down the tape measure straight on the ground. It is helpful to tape the tape measure so it doesn't move around.
 
-6. Next, we'll tune the **Steering Gain**. This parameter determines the smallest turning radius of the car. We'll determine the desired turning radius given the maximum steering angle of the car we're setting, which is ``0.36 radians`` in both directions. The corresponding turning radius could be then calculated with :math:`R=L/(2\sin(\beta))`, where :math:`L` is the wheelbase of the car, which is around 0.33 meters; :math:`\beta` is calculated as :math:`\arctan(0.5\tan(\delta))`, with :math:`\delta` being the maximum steering angle of the car. After calculations, when turning a half circle, the desired diameter of the half circle should be ``1.784 meters``.
+6. Next, we'll tune the **Steering Gain**. This parameter sets how far the servo moves for a given steering angle. You'll drive a half circle with a fixed steering command and compare its width with the width that command should give.
 
+* Measure the wheelbase :math:`L` of your car: the distance between the centers of the front and rear axles. Traxxas lists 324 mm for the Slash 4X4. Put the same value in ``wheelbase`` under ``vesc_to_odom_node`` in ``vesc.yaml``, since the odometry uses it to turn steering into a turning rate.
+* Use a steering command that stays inside ``servo_min`` and ``servo_max``. Full stick sends the ``scale`` of ``drive-steering_angle`` under ``human_control`` in ``joy_teleop.yaml``, 0.34 radians by default. With the default gain, offset and servo limits, 0.34 radians is clipped at the servo limits in both directions, so the gain would not change the circle at all. For this step, set that scale to ``0.2`` and rebuild, so full stick sends 0.2 radians.
+* The target is the width of the half circle traced by the center of the rear axle: :math:`D=2L/\tan(\delta)`, with :math:`\delta` = 0.2 radians. For :math:`L` = 0.33 m the target is 3.26 m. Recompute it with your own :math:`L`.
 * Place the car at the 0 of the tape measure such that the rear axle of the car is parallel to the tape measure, and the x-axis (roll axis) of the car coincides with the tape measure at 0.
-* Start teleop. Set the steering angle to the maximum to one side depending on your setup (e.g. if the rest of the tape measure is on the left side of the car, turn left).
+* Start teleop. Hold full steering to one side depending on your setup (e.g. if the rest of the tape measure is on the left side of the car, turn left).
 * Hold the steering, and drive forward slowly and steadily until the car runs over the tape measure again and the rear axle realigns with the tape measure. Now the car should be in the opposite direction to where you started.
-* Take a measurement on the tape measure. The goal is 1.784 meters. If the measurement overshoots, increase the gain slightly (0.1 at a time). If it undershoots, decrease the gain. Repeat the process until you've hit 1.784 meters.
+* Take a measurement on the tape measure. If it is larger than the target, the wheels turn too little: increase the magnitude of ``steering_angle_to_servo_gain``. If it is smaller, decrease the magnitude. Do not change its sign. To size the change, multiply the gain by :math:`\delta/\arctan(2L/D_{measured})`. For example, with a 3.26 m target and a 3.42 m measurement, multiply the gain by 1.05.
+* Repeat the process until you're within 2-3 cm of the target.
 * If you notice that the wheels turn to different angles on the two directions when give maximum steering angles, adjust the ``servo_min`` and ``servo_max`` numbers until they're symmetric.
+* Set the ``drive-steering_angle`` scale back to its old value when you're done, and rebuild.
 
 7. Next, we'll tune the **ERPM gain**. This parameter determines the conversion from desired velocity in meters/second to desired motor ERPM.
 
