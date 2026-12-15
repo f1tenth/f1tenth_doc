@@ -104,18 +104,9 @@ Connect the servo cable to the ``PPM`` port on the VESC. For the PPM cable and i
 
    Servo cable in the ``PPM`` port (circled).
 
-**11. Connect the VESC to the ZED Box Mini.**
+**11. (Optional) Install the Wi-Fi antennas.**
 
-Connect the USB connector of the VESC cable to a USB port on the ZED Box Mini.
-
-.. figure:: img/zedbox_usb.jpg
-   :align: center
-
-   VESC cable in a USB port of the ZED Box Mini (boxed).
-
-**12. (Optional) Install the Wi-Fi antennas.**
-
-If your ZED Box Mini has built-in Wi-Fi, attach the Wi-Fi antennas.
+If your ZED Box Mini has built-in Wi-Fi, attach the Wi-Fi antennas that come with it.
 
 .. figure:: img/antennas.jpg
    :align: center
@@ -125,7 +116,7 @@ If your ZED Box Mini has built-in Wi-Fi, attach the Wi-Fi antennas.
 Battery
 -------
 
-**13. Connect the balance lead extension cable.**
+**12. Connect the balance lead extension cable.**
 
 Connect the balance lead extension cable to the balance lead of the battery.
 
@@ -134,7 +125,7 @@ Connect the balance lead extension cable to the balance lead of the battery.
 
    Battery with the balance lead extension cable.
 
-**14. Install the battery.**
+**13. Install the battery.**
 
 Slide the battery into the chassis below the platform deck, as shown.
 
@@ -143,7 +134,7 @@ Slide the battery into the chassis below the platform deck, as shown.
 
    Installing the battery.
 
-**15. Connect the battery to the VESC.**
+**14. Connect the battery to the VESC.**
 
 Connect the battery to the ``XT90`` connector of the VESC. If the battery has a different connector, use an adapter.
 
@@ -155,7 +146,7 @@ Connect the battery to the ``XT90`` connector of the VESC. If the battery has a 
 
    Battery connected to the VESC (boxed).
 
-**16. Connect the balance lead to the power board.**
+**15. Connect the balance lead to the power board.**
 
 Connect the balance lead extension cable to the balance connector on the power board.
 

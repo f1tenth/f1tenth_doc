@@ -1,14 +1,14 @@
 .. _doc_build_3d:
 
-Building the RoboRacer 3D
-=========================
+Building the RoboRacer 3D car
+=============================
 
-The RoboRacer 3D is a new version of the :ref:`RoboRacer car <doc_build_car>`. It replaces the NVIDIA Jetson Xavier NX and the 2D lidar with two parts from Stereolabs:
+The RoboRacer 3D is a retrofit of the :ref:`RoboRacer car <doc_build_car>`. It replaces the NVIDIA Jetson Xavier NX and the 2D lidar with two parts from Stereolabs:
 
 * the **ZED Box Mini**, a compact computer with an NVIDIA Jetson Orin module inside
 * the **ZED X Mini**, a stereo depth camera. It connects to the ZED Box Mini through a GMSL cable (Gigabit Multimedia Serial Link, a high-speed serial link for cameras).
 
-The chassis, the VESC (the motor controller) and the power board stay. The platform deck is new. At the end of this guide, you have a car with a ZED camera on the front of the platform deck.
+The chassis, the VESC (the motor controller) and the power board stay. The platform deck is new. At the end of this guide, you have a car with a ZED X Mini camera on the front of the platform deck.
 
 .. figure:: img/car_complete.jpg
    :align: center
@@ -25,7 +25,7 @@ The build has four parts:
 
 .. toctree::
    :maxdepth: 1
-   :caption: Building the RoboRacer 3D
+   :caption: Building the RoboRacer 3D car
    :name: sec-build-3d
    :hidden:
 
@@ -39,21 +39,19 @@ Parts
 
 In addition to the parts of the lower-level chassis, you need these parts:
 
-* ZED Box Mini
-* ZED X Mini, with a GMSL cable
+* `ZED Box Mini <https://www.stereolabs.com/store/products/zed-box-mini?variant=44776655421596>`__, Orin NX 16GB version with Wi-Fi
+* `ZED X Mini <https://www.stereolabs.com/store/products/zed-x-mini-stereo-camera?variant=42720409649308>`__, wide lens (2.2 mm) version with no polarizer, with a GMSL cable
+* `80 mm fan, 12 V <https://www.amazon.com/dp/B0C18FDMY2>`__
+* `VESC 6 <https://trampaboards.com/vesc-6-mkv-in-cnc-t6-silicone-sealed-aluminium-box-with-genuine-xt90-connectors--vedder-electronic-speed-controller-trampa-special-p-27536.html>`__
+* `power board <https://orders.ambimat.com/product/roboracer-power-board-1-qty-rohs-compliant-high-current/>`__, "High Current" version
+* `DC-DC converter with a 12 V output <https://www.amazon.com/dp/B0G3FJ9CP8>`__
+* `barrel jack cable <https://www.amazon.com/dp/B0BZ3YT59F>`__, 5.5 × 2.5 mm, or a pigtail cable (a cable with a barrel jack on one end and bare wires on the other end)
+* `red and black 18 AWG wire <https://www.amazon.com/dp/B07FMRDP87>`__
+* `heat-shrink tubing <https://www.amazon.com/dp/B07FPKVMTW>`__, 25 mm (1 in), large enough to go over the DC-DC converter
+* `right-angle micro USB cable <https://www.amazon.com/dp/B0FY5S7SHD>`__
+* `balance lead extension cable <https://www.amazon.com/dp/B07PX37XX5>`__ for the battery
 * platform deck, laser-cut (see :ref:`doc_3d_platform_deck`)
 * 3D-printed parts: camera mount, fan mount and fan guard (see :ref:`doc_3d_printed_parts`)
-* 80 mm fan, 12 V (`the fan that we use <https://www.amazon.com/dp/B0C18FDMY2>`_)
-* VESC 6
-* power board
-* DC-DC converter with a 12 V output (`the converter that we use <https://www.amazon.com/dp/B0G3FJ9CP8>`_)
-* barrel jack cable, or a pigtail cable (a cable with a barrel jack on one end and bare wires on the other end)
-* red and black 18 AWG wire
-* heat-shrink tubing, large enough to go over the DC-DC converter
-* right-angle micro USB cable
-* balance lead extension cable for the battery
-* 3 M3 standoffs
-* (optional) Wi-Fi antennas for the ZED Box Mini
 
 Hardware:
 
@@ -94,6 +92,9 @@ Hardware:
    * - M3x6 mm screw
      - 3
      - power board to standoffs
+   * - M3x25 mm standoff
+     - 3
+     - power board
 
 Tools:
 

@@ -105,7 +105,7 @@ Standoffs for the power board
 
 **10. Get the parts.**
 
-You need 3 M3 standoffs, 3 M3x10 mm screws and 3 M3 flat washers.
+You need 3 M3x25 mm standoffs, 3 M3x10 mm screws and 3 M3 flat washers.
 
 .. figure:: img/standoff_parts.jpg
    :align: center
@@ -189,11 +189,11 @@ Connect the ZED X Mini to the GMSL port on the ZED Box Mini with the GMSL cable.
 
    GMSL cable at the camera and at the ZED Box Mini (circled).
 
-**19. Connect the USB cable to the VESC.**
+**19. Connect the VESC to the ZED Box Mini.**
 
-Connect the right-angle micro USB connector to the USB port of the VESC. You connect the other end to the ZED Box Mini in :ref:`Putting it all together <doc_3d_all_together>`.
+Connect the right-angle micro USB connector to the USB port of the VESC. Connect the USB connector at the other end of the cable to a USB port on the ZED Box Mini.
 
 .. figure:: img/vesc_usb.jpg
    :align: center
 
-   Micro USB cable at the VESC (circled).
+   USB cable at the VESC and at the ZED Box Mini (circled).
