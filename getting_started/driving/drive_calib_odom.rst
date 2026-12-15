@@ -54,11 +54,19 @@ if you're using the driver stack natively, or on the host if you're using docker
 
 in the container if you're using docker containers.
 
-Modify line ``100`` so it reads:
+Find the line that starts with ``double current_speed =``. Flip the sign in front of ``state->state.speed`` and leave the rest of the line as it is. The minus in front of ``speed_to_erpm_offset_`` stays, because the driver adds the offset when it sends speed commands.
+
+It is line 107 on ``jazzy-devel``, the default branch. Change it to:
 
 .. code-block:: cpp
 
-	  double current_speed = -(-state->state.speed - speed_to_erpm_offset_) / speed_to_erpm_gain_;
+	  double current_speed = (-state->state.speed - speed_to_erpm_offset_) / speed_to_erpm_gain_;
+
+It is line 102 on ``humble-devel``. Change it to:
+
+.. code-block:: cpp
+
+	  double current_speed = (state->state.speed - speed_to_erpm_offset_) / speed_to_erpm_gain_;
 
 After changing the source code, you'll have to go back to the workspace at ``/f1tenth_ws``, and call `colcon build` again. Also remember that whenever you rebuild the workspace, you'll have to call the commands to source the underlay and the overlay again.
 
