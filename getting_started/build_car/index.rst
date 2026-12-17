@@ -17,6 +17,9 @@ There are three main sections to the car.
 #. Next, all of the Autonomy Elements will be mounted on the :ref:`Upper Level Chassis <doc_build_upper_level>`.
 #. Finally, the Upper Level Chassis will be :ref:`connected <doc_build_all_together>` with the Lower Level Chassis.
 
+.. note::
+   To build the car with a ZED Box Mini and a ZED X Mini camera in place of the Jetson Xavier NX and the lidar, see :ref:`Building the RoboRacer 3D car <doc_build_3d>`.
+
 .. danger::
 	**LIPO (LITHIUM POLYMER) BATTERY SAFETY WARNING**
 
