@@ -84,7 +84,9 @@ After changing the source code, you'll have to go back to the workspace at ``/f1
 * Start teleop. Open another bash window in the container, and run ``ros2 topic echo --no-arr /odom``. We're particularly interested in the ``pose/pose/position/x`` value. Before giving any driving commands on the joystick, this value should be zero. If it is not zero, kill teleop and restart teleop.
 * If you notice this value is drifting even when the car is stationary. Change the ``speed_to_erpm_offset`` value so that it stops drifting.
 * Drive slowly and steadily forward without any steering input for more than 3 meters. Record the distance traveled by the car on the tape measure. Note that you'll have to take the reading from the rear axle.
-* Compare the measured value to the value shown in the echoed message. If the distance reported by echo is larger, decrease the ``speed_to_erpm_gain`` value. Otherwise increase the gain. The change is usually on the order of thousands. Note that changing this value also changes the forward speed of teleop. Please drive carefully once the velocity is calibrated. If the forward speed when teleoping is too high, change the scale in ``human_control`` for ``drive-speed`` in ``joy_teleop.yaml``.
+* Compare the distance reported on ``/odom`` with the tape measurement. If ``/odom`` reports too much distance, increase the magnitude of ``speed_to_erpm_gain``. If it reports too little, decrease the magnitude. Do not change its sign.
+* For a straight run, multiply the old gain by the reported distance divided by the measured distance. For example, if ``/odom`` reports 4.4 m over a measured 4.0 m, multiply the gain by 1.1.
+* Note that changing this value also changes the forward speed of teleop. Please drive carefully once the velocity is calibrated. If the forward speed when teleoping is too high, change the scale in ``human_control`` for ``drive-speed`` in ``joy_teleop.yaml``.
 * Repeat the process until these values are within 2-3 cm.
 
 Changing the software speed limit
